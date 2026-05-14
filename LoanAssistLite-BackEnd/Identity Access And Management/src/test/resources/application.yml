@@ -1,0 +1,28 @@
+server:
+  port: 9021
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    show-sql: false
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        globally_quoted_identifiers: true
+
+  h2:
+    console:
+      enabled: false
+
+  application:
+    name: IdentityAndAccessManagement-Test
+
+jwt:
+  secret: LoanAssistLiteSecretKeyForJWT2026SuperSecretMustBe32PlusChars!!

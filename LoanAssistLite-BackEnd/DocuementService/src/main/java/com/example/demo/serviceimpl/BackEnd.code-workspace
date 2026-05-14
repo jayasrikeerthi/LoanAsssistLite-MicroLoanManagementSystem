@@ -1,0 +1,37 @@
+{
+	"folders": [
+		{
+			"path": "../../../../../../.."
+		},
+		{
+			"path": "../../../../../../../../../loanAndDisbursementwithjunitandexception1/loanAndDisbursementwithjunitandexception1"
+		},
+		{
+			"path": "../../../../../../../../../Loan Product Catalog and Pricing 2 (1)/Loan Product Catalog and Pricing"
+		},
+		{
+			"path": "../../../../../../../../../Identity Access And Management/Identity Access And Management"
+		},
+		{
+			"path": "../../../../../../../../../../OneDrive - Cognizant/Documents/LoanAssistProjectMicroservices/API-Gateway-Module"
+		},
+		{
+			"path": "../../../../../../../../../../OneDrive - Cognizant/Documents/LoanAssistProjectMicroservices/EurekaServer"
+		},
+		{
+			"path": "../../../../../../../../../NotificationTask 4/NotificationTask"
+		},
+		{
+			"path": "../../../../../../../../../NewRepayment/RepaymentTrackingandCollectionsMicroservice"
+		},
+		{
+			"path": "../../../../../../../../../KPI (2)/KPI"
+		},
+		{
+			"path": "../../../../../../../../../Applicant Intake and KYC Capture (2) (2)/Applicant Intake and KYC Capture"
+		}
+	],
+	"settings": {
+		"java.configuration.updateBuildConfiguration": "interactive"
+	}
+}

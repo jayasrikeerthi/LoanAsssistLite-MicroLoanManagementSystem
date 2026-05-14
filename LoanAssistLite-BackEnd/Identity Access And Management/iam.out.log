@@ -1,0 +1,81 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.5)
+
+2026-04-19T13:35:05.062+05:30  INFO 29520 --- [IAM-SERVICE] [           main] c.e.demo.AuditLogServerApplication       : Starting AuditLogServerApplication v0.0.1-SNAPSHOT using Java 25.0.1 with PID 29520 (C:\Users\2471857\Downloads\Identity Access And Management\Identity Access And Management\target\AuditLogServer-0.0.1-SNAPSHOT.jar started by 2471857 in C:\Users\2471857\Downloads\Identity Access And Management\Identity Access And Management)
+2026-04-19T13:35:05.071+05:30  INFO 29520 --- [IAM-SERVICE] [           main] c.e.demo.AuditLogServerApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-04-19T13:35:07.739+05:30  INFO 29520 --- [IAM-SERVICE] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-19T13:35:08.027+05:30  INFO 29520 --- [IAM-SERVICE] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 264 ms. Found 2 JPA repository interfaces.
+2026-04-19T13:35:08.701+05:30  INFO 29520 --- [IAM-SERVICE] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=8fcb16ca-5b7c-37a0-a20f-8a35325f90fa
+2026-04-19T13:35:09.964+05:30  INFO 29520 --- [IAM-SERVICE] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8484 (http)
+2026-04-19T13:35:10.004+05:30  INFO 29520 --- [IAM-SERVICE] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-19T13:35:10.006+05:30  INFO 29520 --- [IAM-SERVICE] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-04-19T13:35:10.124+05:30  INFO 29520 --- [IAM-SERVICE] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 4877 ms
+2026-04-19T13:35:10.671+05:30  INFO 29520 --- [IAM-SERVICE] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-04-19T13:35:10.818+05:30  INFO 29520 --- [IAM-SERVICE] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-04-19T13:35:11.699+05:30  INFO 29520 --- [IAM-SERVICE] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-19T13:35:11.743+05:30  INFO 29520 --- [IAM-SERVICE] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-19T13:35:12.425+05:30  INFO 29520 --- [IAM-SERVICE] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@244268a8
+2026-04-19T13:35:12.432+05:30  INFO 29520 --- [IAM-SERVICE] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-19T13:35:12.614+05:30  WARN 29520 --- [IAM-SERVICE] [           main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-19T13:35:12.682+05:30  INFO 29520 --- [IAM-SERVICE] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/Identity]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.44
+	Default catalog/schema: Identity/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-04-19T13:35:15.728+05:30  INFO 29520 --- [IAM-SERVICE] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-19T13:35:15.939+05:30  INFO 29520 --- [IAM-SERVICE] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-19T13:35:16.155+05:30  INFO 29520 --- [IAM-SERVICE] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-19T13:35:18.226+05:30  WARN 29520 --- [IAM-SERVICE] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-19T13:35:18.647+05:30  WARN 29520 --- [IAM-SERVICE] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: a163ff3a-8363-43fe-80ba-93ce73b9ad53
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-04-19T13:35:18.680+05:30  INFO 29520 --- [IAM-SERVICE] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-04-19T13:35:20.832+05:30  INFO 29520 --- [IAM-SERVICE] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-04-19T13:35:20.959+05:30  WARN 29520 --- [IAM-SERVICE] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-04-19T13:35:21.026+05:30  INFO 29520 --- [IAM-SERVICE] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-04-19T13:35:21.100+05:30  INFO 29520 --- [IAM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-04-19T13:35:21.111+05:30  INFO 29520 --- [IAM-SERVICE] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-04-19T13:35:21.137+05:30  INFO 29520 --- [IAM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-04-19T13:35:21.139+05:30  INFO 29520 --- [IAM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-04-19T13:35:21.140+05:30  INFO 29520 --- [IAM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-04-19T13:35:21.142+05:30  INFO 29520 --- [IAM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-04-19T13:35:21.143+05:30  INFO 29520 --- [IAM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-04-19T13:35:21.144+05:30  INFO 29520 --- [IAM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-04-19T13:35:21.145+05:30  INFO 29520 --- [IAM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-04-19T13:35:22.239+05:30  INFO 29520 --- [IAM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-04-19T13:35:22.248+05:30  INFO 29520 --- [IAM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-04-19T13:35:22.257+05:30  INFO 29520 --- [IAM-SERVICE] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-04-19T13:35:22.266+05:30  INFO 29520 --- [IAM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1776585922264 with initial instances count: 4
+2026-04-19T13:35:22.278+05:30  INFO 29520 --- [IAM-SERVICE] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application IAM-SERVICE with eureka with status UP
+2026-04-19T13:35:22.285+05:30  INFO 29520 --- [IAM-SERVICE] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1776585922285, current=UP, previous=STARTING]
+2026-04-19T13:35:22.291+05:30  INFO 29520 --- [IAM-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_IAM-SERVICE/LTIN460099.cts.com:IAM-SERVICE:8484: registering service...
+2026-04-19T13:35:22.368+05:30  INFO 29520 --- [IAM-SERVICE] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8484 (http) with context path '/'
+2026-04-19T13:35:22.373+05:30  INFO 29520 --- [IAM-SERVICE] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8484
+2026-04-19T13:35:22.436+05:30  INFO 29520 --- [IAM-SERVICE] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_IAM-SERVICE/LTIN460099.cts.com:IAM-SERVICE:8484 - registration status: 204
+2026-04-19T13:35:22.458+05:30  INFO 29520 --- [IAM-SERVICE] [           main] c.e.demo.AuditLogServerApplication       : Started AuditLogServerApplication in 18.882 seconds (process running for 20.329)
+2026-04-19T13:36:17.855+05:30  INFO 29520 --- [IAM-SERVICE] [nio-8484-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-19T13:36:17.856+05:30  INFO 29520 --- [IAM-SERVICE] [nio-8484-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-19T13:36:17.859+05:30  INFO 29520 --- [IAM-SERVICE] [nio-8484-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+Hibernate: select u1_0.user_id,u1_0.email,u1_0.name,u1_0.password,u1_0.phone,u1_0.role,u1_0.status from user u1_0 where lower(u1_0.email)=lower(?) order by u1_0.user_id desc
+Hibernate: select u1_0.user_id,u1_0.email,u1_0.name,u1_0.password,u1_0.phone,u1_0.role,u1_0.status from user u1_0 where lower(u1_0.email)=lower(?) order by u1_0.user_id desc
+2026-04-19T13:39:52.330+05:30  INFO 29520 --- [IAM-SERVICE] [beatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_IAM-SERVICE/LTIN460099.cts.com:IAM-SERVICE:8484 - Re-registering apps/IAM-SERVICE
+2026-04-19T13:39:52.333+05:30  INFO 29520 --- [IAM-SERVICE] [beatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_IAM-SERVICE/LTIN460099.cts.com:IAM-SERVICE:8484: registering service...
+2026-04-19T13:39:52.340+05:30  INFO 29520 --- [IAM-SERVICE] [beatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_IAM-SERVICE/LTIN460099.cts.com:IAM-SERVICE:8484 - registration status: 204
+2026-04-19T13:40:21.153+05:30  INFO 29520 --- [IAM-SERVICE] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration

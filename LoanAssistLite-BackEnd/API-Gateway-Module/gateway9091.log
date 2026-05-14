@@ -1,0 +1,481 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.5)
+
+2026-04-19T13:53:06.432+05:30  INFO 35536 --- [API-GATEWAY] [           main] c.e.demo.ApiGatewayModuleApplication     : Starting ApiGatewayModuleApplication v0.0.1-SNAPSHOT using Java 25.0.1 with PID 35536 (C:\Users\2471857\OneDrive - Cognizant\Documents\LoanAssistProjectMicroservices\API-Gateway-Module\target\API-Gateway-0.0.1-SNAPSHOT.jar started by 2471857 in C:\Users\2471857\OneDrive - Cognizant\Documents\LoanAssistProjectMicroservices\API-Gateway-Module)
+2026-04-19T13:53:06.447+05:30  INFO 35536 --- [API-GATEWAY] [           main] c.e.demo.ApiGatewayModuleApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-04-19T13:53:10.064+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=a06076eb-11c5-3a7e-955e-dd0b688ce0bd
+2026-04-19T13:53:13.171+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.gateway.config.GatewayProperties   : Routes supplied from Gateway Properties: [RouteDefinition{id='iam-auth-route', predicates=[PredicateDefinition{name='Path', args={_genkey_0=/loanAssistLite/auth/**}}], filters=[], uri=http://localhost:8484, order=0, metadata={}, enabled=true}, RouteDefinition{id='iam-users-route', predicates=[PredicateDefinition{name='Path', args={_genkey_0=/loanAssistLite/users/**}}], filters=[], uri=http://localhost:8484, order=0, metadata={}, enabled=true}, RouteDefinition{id='iam-auditlog-route', predicates=[PredicateDefinition{name='Path', args={_genkey_0=/loanAssistLite/auditlog/**}}], filters=[], uri=http://localhost:8484, order=0, metadata={}, enabled=true}, RouteDefinition{id='applicant-service-route', predicates=[PredicateDefinition{name='Path', args={_genkey_0=/loanAssistLite/applicant/**, _genkey_1=/loanAssistLite/applications/**, _genkey_2=/loanAssistLite/kyc/**}}], filters=[], uri=lb://APPLICANT-SERVICE, order=0, metadata={}, enabled=true}, RouteDefinition{id='product-service-route', predicates=[PredicateDefinition{name='Path', args={_genkey_0=/products/**, _genkey_1=/pricing-versions/**}}], filters=[], uri=lb://PRODUCT-SERVICE, order=0, metadata={}, enabled=true}, RouteDefinition{id='product-service-route-prefixed', predicates=[PredicateDefinition{name='Path', args={_genkey_0=/loanAssistLite/products/**, _genkey_1=/loanAssistLite/pricing-versions/**}}], filters=[FilterDefinition{name='StripPrefix', args={_genkey_0=1}}], uri=lb://PRODUCT-SERVICE, order=0, metadata={}, enabled=true}]
+2026-04-19T13:53:13.516+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-04-19T13:53:13.519+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-04-19T13:53:13.520+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-04-19T13:53:13.521+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-04-19T13:53:13.523+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-04-19T13:53:13.524+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-04-19T13:53:13.526+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-04-19T13:53:13.527+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-04-19T13:53:13.528+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-04-19T13:53:13.529+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-04-19T13:53:13.531+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-04-19T13:53:13.532+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-04-19T13:53:13.533+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-04-19T13:53:13.535+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-04-19T13:53:13.535+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-04-19T13:53:14.385+05:30  INFO 35536 --- [API-GATEWAY] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-04-19T13:53:14.503+05:30  WARN 35536 --- [API-GATEWAY] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-04-19T13:53:14.575+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] reactor.netty.tcp.TcpResources           : [http] resources will use the default LoopResources: DefaultLoopResources {prefix=reactor-http, daemon=true, selectCount=12, workerCount=12}
+2026-04-19T13:53:14.577+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] reactor.netty.tcp.TcpResources           : [http] resources will use the default ConnectionProvider: reactor.netty.resources.DefaultPooledConnectionProvider@286a4c52
+2026-04-19T13:53:14.611+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-04-19T13:53:14.693+05:30  INFO 35536 --- [API-GATEWAY] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-04-19T13:53:14.710+05:30  INFO 35536 --- [API-GATEWAY] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-04-19T13:53:14.759+05:30  INFO 35536 --- [API-GATEWAY] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-04-19T13:53:14.762+05:30  INFO 35536 --- [API-GATEWAY] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-04-19T13:53:14.763+05:30  INFO 35536 --- [API-GATEWAY] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-04-19T13:53:14.765+05:30  INFO 35536 --- [API-GATEWAY] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-04-19T13:53:14.766+05:30  INFO 35536 --- [API-GATEWAY] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-04-19T13:53:14.767+05:30  INFO 35536 --- [API-GATEWAY] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-04-19T13:53:14.769+05:30  INFO 35536 --- [API-GATEWAY] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-04-19T13:53:16.598+05:30  INFO 35536 --- [API-GATEWAY] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-04-19T13:53:16.607+05:30  INFO 35536 --- [API-GATEWAY] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-04-19T13:53:16.618+05:30  INFO 35536 --- [API-GATEWAY] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-04-19T13:53:16.627+05:30  INFO 35536 --- [API-GATEWAY] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1776586996625 with initial instances count: 4
+2026-04-19T13:53:16.641+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application API-GATEWAY with eureka with status UP
+2026-04-19T13:53:16.646+05:30  INFO 35536 --- [API-GATEWAY] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1776586996646, current=UP, previous=STARTING]
+2026-04-19T13:53:16.655+05:30  INFO 35536 --- [API-GATEWAY] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_API-GATEWAY/LTIN460099.cts.com:API-GATEWAY:9091: registering service...
+2026-04-19T13:53:16.792+05:30  INFO 35536 --- [API-GATEWAY] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_API-GATEWAY/LTIN460099.cts.com:API-GATEWAY:9091 - registration status: 204
+2026-04-19T13:53:16.845+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying {pattern=/API-GATEWAY/**} to Path
+2026-04-19T13:53:16.885+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying filter {regexp=/API-GATEWAY/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:53:16.918+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_API-GATEWAY
+2026-04-19T13:53:16.923+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying {pattern=/IAM-SERVICE/**} to Path
+2026-04-19T13:53:16.928+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying filter {regexp=/IAM-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:53:16.933+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_IAM-SERVICE
+2026-04-19T13:53:16.935+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying {pattern=/PRODUCT-SERVICE/**} to Path
+2026-04-19T13:53:16.938+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying filter {regexp=/PRODUCT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:53:16.941+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE
+2026-04-19T13:53:16.943+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying {pattern=/APPLICANT-SERVICE/**} to Path
+2026-04-19T13:53:16.945+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying filter {regexp=/APPLICANT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:53:16.949+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE
+2026-04-19T13:53:16.954+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auth-route applying {_genkey_0=/loanAssistLite/auth/**} to Path
+2026-04-19T13:53:16.958+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auth-route
+2026-04-19T13:53:16.960+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-users-route applying {_genkey_0=/loanAssistLite/users/**} to Path
+2026-04-19T13:53:16.964+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-users-route
+2026-04-19T13:53:16.965+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auditlog-route applying {_genkey_0=/loanAssistLite/auditlog/**} to Path
+2026-04-19T13:53:16.968+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auditlog-route
+2026-04-19T13:53:16.969+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition applicant-service-route applying {_genkey_0=/loanAssistLite/applicant/**, _genkey_1=/loanAssistLite/applications/**, _genkey_2=/loanAssistLite/kyc/**} to Path
+2026-04-19T13:53:16.972+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: applicant-service-route
+2026-04-19T13:53:16.973+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route applying {_genkey_0=/products/**, _genkey_1=/pricing-versions/**} to Path
+2026-04-19T13:53:16.976+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route
+2026-04-19T13:53:16.977+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying {_genkey_0=/loanAssistLite/products/**, _genkey_1=/loanAssistLite/pricing-versions/**} to Path
+2026-04-19T13:53:16.981+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying filter {_genkey_0=1} to StripPrefix
+2026-04-19T13:53:16.991+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route-prefixed
+2026-04-19T13:53:17.023+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] r.netty.resources.DefaultLoopIOUring     : Default io_uring support : false
+2026-04-19T13:53:17.091+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] r.netty.resources.DefaultLoopEpoll       : Default Epoll support : false
+2026-04-19T13:53:17.094+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] r.netty.resources.DefaultLoopKQueue      : Default KQueue support : false
+2026-04-19T13:53:17.351+05:30 DEBUG 35536 --- [API-GATEWAY] [ctor-http-nio-1] r.netty.transport.ServerTransport        : [c8c116b3, L:/[0:0:0:0:0:0:0:0]:9091] Bound new server
+2026-04-19T13:53:17.356+05:30  INFO 35536 --- [API-GATEWAY] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 9091 (http)
+2026-04-19T13:53:17.360+05:30  INFO 35536 --- [API-GATEWAY] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 9091
+2026-04-19T13:53:17.407+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying {pattern=/API-GATEWAY/**} to Path
+2026-04-19T13:53:17.411+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying filter {regexp=/API-GATEWAY/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:53:17.417+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_API-GATEWAY
+2026-04-19T13:53:17.420+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying {pattern=/IAM-SERVICE/**} to Path
+2026-04-19T13:53:17.424+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying filter {regexp=/IAM-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:53:17.430+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_IAM-SERVICE
+2026-04-19T13:53:17.433+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying {pattern=/PRODUCT-SERVICE/**} to Path
+2026-04-19T13:53:17.436+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying filter {regexp=/PRODUCT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:53:17.440+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE
+2026-04-19T13:53:17.442+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying {pattern=/APPLICANT-SERVICE/**} to Path
+2026-04-19T13:53:17.445+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying filter {regexp=/APPLICANT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:53:17.448+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE
+2026-04-19T13:53:17.449+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auth-route applying {_genkey_0=/loanAssistLite/auth/**} to Path
+2026-04-19T13:53:17.453+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auth-route
+2026-04-19T13:53:17.455+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-users-route applying {_genkey_0=/loanAssistLite/users/**} to Path
+2026-04-19T13:53:17.459+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-users-route
+2026-04-19T13:53:17.460+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auditlog-route applying {_genkey_0=/loanAssistLite/auditlog/**} to Path
+2026-04-19T13:53:17.465+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auditlog-route
+2026-04-19T13:53:17.466+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition applicant-service-route applying {_genkey_0=/loanAssistLite/applicant/**, _genkey_1=/loanAssistLite/applications/**, _genkey_2=/loanAssistLite/kyc/**} to Path
+2026-04-19T13:53:17.469+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: applicant-service-route
+2026-04-19T13:53:17.470+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route applying {_genkey_0=/products/**, _genkey_1=/pricing-versions/**} to Path
+2026-04-19T13:53:17.474+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route
+2026-04-19T13:53:17.476+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying {_genkey_0=/loanAssistLite/products/**, _genkey_1=/loanAssistLite/pricing-versions/**} to Path
+2026-04-19T13:53:17.480+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying filter {_genkey_0=1} to StripPrefix
+2026-04-19T13:53:17.484+05:30 DEBUG 35536 --- [API-GATEWAY] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route-prefixed
+2026-04-19T13:53:17.493+05:30  INFO 35536 --- [API-GATEWAY] [           main] c.e.demo.ApiGatewayModuleApplication     : Started ApiGatewayModuleApplication in 12.932 seconds (process running for 15.447)
+2026-04-19T13:53:17.515+05:30 DEBUG 35536 --- [API-GATEWAY] [ctor-http-nio-2] r.n.http.server.HttpServerOperations     : [6b83c02c, L:/[0:0:0:0:0:0:0:1]:9091 - R:/[0:0:0:0:0:0:0:1]:53102] New http connection, requesting read
+2026-04-19T13:53:17.518+05:30 DEBUG 35536 --- [API-GATEWAY] [ctor-http-nio-2] r.netty.transport.TransportConfig        : [6b83c02c, L:/[0:0:0:0:0:0:0:1]:9091 - R:/[0:0:0:0:0:0:0:1]:53102] Initialized pipeline DefaultChannelPipeline{(reactor.left.httpCodec = io.netty.handler.codec.http.HttpServerCodec), (reactor.left.httpTrafficHandler = reactor.netty.http.server.HttpTrafficHandler), (reactor.right.reactiveBridge = reactor.netty.channel.ChannelOperationsHandler)}
+2026-04-19T13:53:17.675+05:30 DEBUG 35536 --- [API-GATEWAY] [ctor-http-nio-2] r.n.http.server.HttpServerOperations     : [6b83c02c, L:/[0:0:0:0:0:0:0:1]:9091 - R:/[0:0:0:0:0:0:0:1]:53102] Increasing pending responses count: 1
+2026-04-19T13:53:17.690+05:30 DEBUG 35536 --- [API-GATEWAY] [ctor-http-nio-2] reactor.netty.http.server.HttpServer     : [6b83c02c-1, L:/[0:0:0:0:0:0:0:1]:9091 - R:/[0:0:0:0:0:0:0:1]:53102] Handler is being applied: org.springframework.http.server.reactive.ReactorHttpHandlerAdapter@d4d1f5b
+2026-04-19T13:53:17.852+05:30 DEBUG 35536 --- [API-GATEWAY] [ctor-http-nio-2] o.s.s.w.s.a.AuthenticationWebFilter      : Authentication failed: Failed to validate the token
+
+org.springframework.security.oauth2.server.resource.InvalidBearerTokenException: Failed to validate the token
+	at org.springframework.security.oauth2.server.resource.authentication.JwtReactiveAuthenticationManager.onError(JwtReactiveAuthenticationManager.java:79) ~[spring-security-oauth2-resource-server-7.0.4.jar!/:7.0.4]
+	at reactor.core.publisher.Mono.lambda$onErrorMap$0(Mono.java:3841) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Mono.lambda$onErrorResume$0(Mono.java:3931) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onError(FluxOnErrorResume.java:95) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.onError(FluxMapFuseable.java:143) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onError(MonoFlatMap.java:180) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.secondError(MonoFlatMap.java:241) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapInner.onError(MonoFlatMap.java:316) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onError(FluxOnErrorResume.java:107) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Operators.error(Operators.java:198) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoError.subscribe(MonoError.java:54) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Mono.subscribe(Mono.java:4569) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onError(FluxOnErrorResume.java:104) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.onError(FluxMapFuseable.java:143) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.onError(FluxMapFuseable.java:143) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoCallable$MonoCallableSubscription.request(MonoCallable.java:142) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.request(FluxMapFuseable.java:172) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.request(FluxMapFuseable.java:172) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.set(Operators.java:2361) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onSubscribe(FluxOnErrorResume.java:75) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.onSubscribe(FluxMapFuseable.java:96) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.onSubscribe(FluxMapFuseable.java:96) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoCallable.subscribe(MonoCallable.java:48) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:75) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:165) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.onNext(FluxMapFuseable.java:130) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.onNext(FluxMapFuseable.java:130) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFilterFuseable$FilterFuseableSubscriber.onNext(FluxFilterFuseable.java:119) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Operators$ScalarSubscription.request(Operators.java:2564) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFilterFuseable$FilterFuseableSubscriber.request(FluxFilterFuseable.java:191) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.request(FluxMapFuseable.java:172) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.request(FluxMapFuseable.java:172) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.request(MonoFlatMap.java:194) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.request(MonoFlatMap.java:194) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.request(FluxMapFuseable.java:172) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.set(Operators.java:2361) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onSubscribe(FluxOnErrorResume.java:75) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.onSubscribe(FluxMapFuseable.java:96) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onSubscribe(MonoFlatMap.java:117) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onSubscribe(MonoFlatMap.java:117) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.onSubscribe(FluxMapFuseable.java:96) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.onSubscribe(FluxMapFuseable.java:96) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFilterFuseable$FilterFuseableSubscriber.onSubscribe(FluxFilterFuseable.java:87) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoJust.subscribe(MonoJust.java:56) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Mono.subscribe(Mono.java:4569) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFlatMap.trySubscribeScalarMap(FluxFlatMap.java:205) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap.subscribeOrReturn(MonoFlatMap.java:53) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:62) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:165) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onNext(FluxSwitchIfEmpty.java:75) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.secondComplete(MonoFlatMap.java:245) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapInner.onNext(MonoFlatMap.java:306) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.onNext(FluxMapFuseable.java:130) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:158) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Operators$BaseFluxToMonoOperator.completePossiblyEmpty(Operators.java:2093) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoCollectList$MonoCollectListSubscriber.onComplete(MonoCollectList.java:117) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.checkTerminated(FluxFlatMap.java:851) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.drainLoop(FluxFlatMap.java:613) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.drain(FluxFlatMap.java:593) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.onComplete(FluxFlatMap.java:470) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxArray$ArraySubscription.slowPath(FluxArray.java:137) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxArray$ArraySubscription.request(FluxArray.java:99) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.onSubscribe(FluxFlatMap.java:374) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMerge.subscribe(FluxMerge.java:74) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:75) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:54) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:165) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFilterFuseable$FilterFuseableSubscriber.onNext(FluxFilterFuseable.java:119) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Operators$ScalarSubscription.request(Operators.java:2564) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFilterFuseable$FilterFuseableSubscriber.request(FluxFilterFuseable.java:191) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.request(MonoFlatMap.java:194) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.set(Operators.java:2361) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onSubscribe(Operators.java:2235) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onSubscribe(MonoFlatMap.java:117) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFilterFuseable$FilterFuseableSubscriber.onSubscribe(FluxFilterFuseable.java:87) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoJust.subscribe(MonoJust.java:56) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:75) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:54) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:75) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:54) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:75) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:54) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:75) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:54) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:165) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.onNext(FluxMapFuseable.java:130) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.secondComplete(MonoFlatMap.java:245) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapInner.onNext(MonoFlatMap.java:306) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Operators$BaseFluxToMonoOperator.completePossiblyEmpty(Operators.java:2093) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoCollectList$MonoCollectListSubscriber.onComplete(MonoCollectList.java:117) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxIterable$IterableSubscription.fastPath(FluxIterable.java:424) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxIterable$IterableSubscription.request(FluxIterable.java:291) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Operators$BaseFluxToMonoOperator.request(Operators.java:2063) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapInner.onSubscribe(MonoFlatMap.java:292) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Operators$BaseFluxToMonoOperator.onSubscribe(Operators.java:2047) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:200) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:82) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFromFluxOperator.subscribe(MonoFromFluxOperator.java:81) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:165) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onNext(FluxSwitchIfEmpty.java:75) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoNext$NextSubscriber.onNext(MonoNext.java:83) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFilterWhen$FluxFilterWhenSubscriber.drain(FluxFilterWhen.java:319) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFilterWhen$FluxFilterWhenSubscriber.onNext(FluxFilterWhen.java:157) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxIterable$IterableSubscription.slowPath(FluxIterable.java:335) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxIterable$IterableSubscription.request(FluxIterable.java:294) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFilterWhen$FluxFilterWhenSubscriber.onSubscribe(FluxFilterWhen.java:217) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:200) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:82) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Mono.subscribe(Mono.java:4569) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.FluxFlatMap.trySubscribeScalarMap(FluxFlatMap.java:202) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoFlatMap.subscribeOrReturn(MonoFlatMap.java:53) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:62) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:54) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.Mono.subscribe(Mono.java:4569) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoIgnoreThen$ThenIgnoreMain.subscribeNext(MonoIgnoreThen.java:268) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoIgnoreThen.subscribe(MonoIgnoreThen.java:51) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:75) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.core.publisher.MonoDeferContextual.subscribe(MonoDeferContextual.java:56) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	at reactor.netty.http.server.HttpServer$HttpServerHandle.onStateChange(HttpServer.java:1378) ~[reactor-netty-http-1.3.4.jar!/:1.3.4]
+	at reactor.netty.ReactorNetty$CompositeConnectionObserver.onStateChange(ReactorNetty.java:730) ~[reactor-netty-core-1.3.4.jar!/:1.3.4]
+	at reactor.netty.transport.ServerTransport$ChildObserver.onStateChange(ServerTransport.java:539) ~[reactor-netty-core-1.3.4.jar!/:1.3.4]
+	at reactor.netty.http.server.HttpServerOperations.handleDefaultHttpRequest(HttpServerOperations.java:878) ~[reactor-netty-http-1.3.4.jar!/:1.3.4]
+	at reactor.netty.http.server.HttpServerOperations.onInboundNext(HttpServerOperations.java:804) ~[reactor-netty-http-1.3.4.jar!/:1.3.4]
+	at reactor.netty.channel.ChannelOperationsHandler.channelRead(ChannelOperationsHandler.java:115) ~[reactor-netty-core-1.3.4.jar!/:1.3.4]
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at reactor.netty.http.server.HttpTrafficHandler.channelRead(HttpTrafficHandler.java:280) ~[reactor-netty-http-1.3.4.jar!/:1.3.4]
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.channel.CombinedChannelDuplexHandler$DelegatingChannelHandlerContext.fireChannelRead(CombinedChannelDuplexHandler.java:434) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:361) ~[netty-codec-base-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:348) ~[netty-codec-base-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:470) ~[netty-codec-base-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:296) ~[netty-codec-base-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.channel.CombinedChannelDuplexHandler.channelRead(CombinedChannelDuplexHandler.java:249) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1429) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:918) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:176) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:445) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeysPlain(NioIoHandler.java:541) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:514) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196) ~[netty-transport-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1195) ~[netty-common-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74) ~[netty-common-4.2.12.Final.jar!/:4.2.12.Final]
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30) ~[netty-common-4.2.12.Final.jar!/:4.2.12.Final]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
+Caused by: org.springframework.security.oauth2.jwt.BadJwtException: Failed to validate the token
+	at org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder.createClaimsSet(NimbusReactiveJwtDecoder.java:298) ~[spring-security-oauth2-jose-7.0.4.jar!/:7.0.4]
+	at org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder$SecretKeyReactiveJwtDecoderBuilder.lambda$processor$3(NimbusReactiveJwtDecoder.java:795) ~[spring-security-oauth2-jose-7.0.4.jar!/:7.0.4]
+	at reactor.core.publisher.MonoCallable$MonoCallableSubscription.request(MonoCallable.java:134) ~[reactor-core-3.8.4.jar!/:3.8.4]
+	... 133 common frames omitted
+Caused by: com.nimbusds.jose.proc.BadJWSException: Signed JWT rejected: Invalid signature
+	at com.nimbusds.jwt.proc.DefaultJWTProcessor.process(DefaultJWTProcessor.java:415) ~[nimbus-jose-jwt-10.4.jar!/:10.4]
+	at com.nimbusds.jwt.proc.DefaultJWTProcessor.process(DefaultJWTProcessor.java:340) ~[nimbus-jose-jwt-10.4.jar!/:10.4]
+	at org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder.createClaimsSet(NimbusReactiveJwtDecoder.java:295) ~[spring-security-oauth2-jose-7.0.4.jar!/:7.0.4]
+	... 135 common frames omitted
+
+2026-04-19T13:53:17.878+05:30 DEBUG 35536 --- [API-GATEWAY] [ctor-http-nio-2] r.n.http.server.HttpServerOperations     : [6b83c02c-1, L:/[0:0:0:0:0:0:0:1]:9091 - R:/[0:0:0:0:0:0:0:1]:53102] Last HTTP response frame
+2026-04-19T13:53:17.880+05:30 DEBUG 35536 --- [API-GATEWAY] [ctor-http-nio-2] r.n.http.server.HttpServerOperations     : [6b83c02c-1, L:/[0:0:0:0:0:0:0:1]:9091 - R:/[0:0:0:0:0:0:0:1]:53102] Headers are not sent before onComplete().
+2026-04-19T13:53:17.894+05:30 DEBUG 35536 --- [API-GATEWAY] [ctor-http-nio-2] r.n.http.server.HttpServerOperations     : [6b83c02c-1, L:/[0:0:0:0:0:0:0:1]:9091 - R:/[0:0:0:0:0:0:0:1]:53102] Decreasing pending responses count: 0
+2026-04-19T13:53:17.900+05:30 DEBUG 35536 --- [API-GATEWAY] [ctor-http-nio-2] r.n.http.server.HttpServerOperations     : [6b83c02c-1, L:/[0:0:0:0:0:0:0:1]:9091 - R:/[0:0:0:0:0:0:0:1]:53102] Last HTTP packet was sent, terminating the channel
+2026-04-19T13:53:17.903+05:30 DEBUG 35536 --- [API-GATEWAY] [ctor-http-nio-2] r.netty.channel.ChannelOperations        : [6b83c02c-1, L:/[0:0:0:0:0:0:0:1]:9091 - R:/[0:0:0:0:0:0:0:1]:53102] [HttpServer] Channel inbound receiver cancelled (subscription disposed).
+2026-04-19T13:53:17.910+05:30 DEBUG 35536 --- [API-GATEWAY] [ctor-http-nio-2] r.n.channel.ChannelOperationsHandler     : [6b83c02c, L:/[0:0:0:0:0:0:0:1]:9091 - R:/[0:0:0:0:0:0:0:1]:53102] No ChannelOperation attached.
+2026-04-19T13:53:46.628+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying {pattern=/API-GATEWAY/**} to Path
+2026-04-19T13:53:46.633+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying filter {regexp=/API-GATEWAY/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:53:46.637+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_API-GATEWAY
+2026-04-19T13:53:46.638+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying {pattern=/IAM-SERVICE/**} to Path
+2026-04-19T13:53:46.640+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying filter {regexp=/IAM-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:53:46.642+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_IAM-SERVICE
+2026-04-19T13:53:46.643+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying {pattern=/PRODUCT-SERVICE/**} to Path
+2026-04-19T13:53:46.646+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying filter {regexp=/PRODUCT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:53:46.649+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE
+2026-04-19T13:53:46.651+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying {pattern=/APPLICANT-SERVICE/**} to Path
+2026-04-19T13:53:46.655+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying filter {regexp=/APPLICANT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:53:46.659+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE
+2026-04-19T13:53:46.660+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auth-route applying {_genkey_0=/loanAssistLite/auth/**} to Path
+2026-04-19T13:53:46.663+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auth-route
+2026-04-19T13:53:46.665+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-users-route applying {_genkey_0=/loanAssistLite/users/**} to Path
+2026-04-19T13:53:46.668+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-users-route
+2026-04-19T13:53:46.670+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auditlog-route applying {_genkey_0=/loanAssistLite/auditlog/**} to Path
+2026-04-19T13:53:46.674+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auditlog-route
+2026-04-19T13:53:46.675+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition applicant-service-route applying {_genkey_0=/loanAssistLite/applicant/**, _genkey_1=/loanAssistLite/applications/**, _genkey_2=/loanAssistLite/kyc/**} to Path
+2026-04-19T13:53:46.679+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: applicant-service-route
+2026-04-19T13:53:46.680+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route applying {_genkey_0=/products/**, _genkey_1=/pricing-versions/**} to Path
+2026-04-19T13:53:46.684+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route
+2026-04-19T13:53:46.685+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying {_genkey_0=/loanAssistLite/products/**, _genkey_1=/loanAssistLite/pricing-versions/**} to Path
+2026-04-19T13:53:46.688+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying filter {_genkey_0=1} to StripPrefix
+2026-04-19T13:53:46.692+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route-prefixed
+2026-04-19T13:54:16.707+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying {pattern=/API-GATEWAY/**} to Path
+2026-04-19T13:54:16.712+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying filter {regexp=/API-GATEWAY/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:54:16.716+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_API-GATEWAY
+2026-04-19T13:54:16.719+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying {pattern=/IAM-SERVICE/**} to Path
+2026-04-19T13:54:16.723+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying filter {regexp=/IAM-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:54:16.726+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_IAM-SERVICE
+2026-04-19T13:54:16.728+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying {pattern=/PRODUCT-SERVICE/**} to Path
+2026-04-19T13:54:16.732+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying filter {regexp=/PRODUCT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:54:16.737+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE
+2026-04-19T13:54:16.739+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying {pattern=/APPLICANT-SERVICE/**} to Path
+2026-04-19T13:54:16.742+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying filter {regexp=/APPLICANT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:54:16.745+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE
+2026-04-19T13:54:16.746+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auth-route applying {_genkey_0=/loanAssistLite/auth/**} to Path
+2026-04-19T13:54:16.750+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auth-route
+2026-04-19T13:54:16.752+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-users-route applying {_genkey_0=/loanAssistLite/users/**} to Path
+2026-04-19T13:54:16.756+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-users-route
+2026-04-19T13:54:16.757+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auditlog-route applying {_genkey_0=/loanAssistLite/auditlog/**} to Path
+2026-04-19T13:54:16.759+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auditlog-route
+2026-04-19T13:54:16.760+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition applicant-service-route applying {_genkey_0=/loanAssistLite/applicant/**, _genkey_1=/loanAssistLite/applications/**, _genkey_2=/loanAssistLite/kyc/**} to Path
+2026-04-19T13:54:16.763+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: applicant-service-route
+2026-04-19T13:54:16.764+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route applying {_genkey_0=/products/**, _genkey_1=/pricing-versions/**} to Path
+2026-04-19T13:54:16.767+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route
+2026-04-19T13:54:16.769+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying {_genkey_0=/loanAssistLite/products/**, _genkey_1=/loanAssistLite/pricing-versions/**} to Path
+2026-04-19T13:54:16.771+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying filter {_genkey_0=1} to StripPrefix
+2026-04-19T13:54:16.773+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route-prefixed
+2026-04-19T13:54:46.788+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying {pattern=/API-GATEWAY/**} to Path
+2026-04-19T13:54:46.792+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying filter {regexp=/API-GATEWAY/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:54:46.794+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_API-GATEWAY
+2026-04-19T13:54:46.796+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying {pattern=/IAM-SERVICE/**} to Path
+2026-04-19T13:54:46.798+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying filter {regexp=/IAM-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:54:46.800+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_IAM-SERVICE
+2026-04-19T13:54:46.802+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying {pattern=/PRODUCT-SERVICE/**} to Path
+2026-04-19T13:54:46.803+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying filter {regexp=/PRODUCT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:54:46.805+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE
+2026-04-19T13:54:46.806+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying {pattern=/APPLICANT-SERVICE/**} to Path
+2026-04-19T13:54:46.808+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying filter {regexp=/APPLICANT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:54:46.811+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE
+2026-04-19T13:54:46.813+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auth-route applying {_genkey_0=/loanAssistLite/auth/**} to Path
+2026-04-19T13:54:46.815+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auth-route
+2026-04-19T13:54:46.816+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-users-route applying {_genkey_0=/loanAssistLite/users/**} to Path
+2026-04-19T13:54:46.818+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-users-route
+2026-04-19T13:54:46.820+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auditlog-route applying {_genkey_0=/loanAssistLite/auditlog/**} to Path
+2026-04-19T13:54:46.822+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auditlog-route
+2026-04-19T13:54:46.823+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition applicant-service-route applying {_genkey_0=/loanAssistLite/applicant/**, _genkey_1=/loanAssistLite/applications/**, _genkey_2=/loanAssistLite/kyc/**} to Path
+2026-04-19T13:54:46.826+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: applicant-service-route
+2026-04-19T13:54:46.827+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route applying {_genkey_0=/products/**, _genkey_1=/pricing-versions/**} to Path
+2026-04-19T13:54:46.832+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route
+2026-04-19T13:54:46.833+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying {_genkey_0=/loanAssistLite/products/**, _genkey_1=/loanAssistLite/pricing-versions/**} to Path
+2026-04-19T13:54:46.837+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying filter {_genkey_0=1} to StripPrefix
+2026-04-19T13:54:46.840+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route-prefixed
+2026-04-19T13:55:16.856+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying {pattern=/API-GATEWAY/**} to Path
+2026-04-19T13:55:16.860+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying filter {regexp=/API-GATEWAY/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:55:16.862+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_API-GATEWAY
+2026-04-19T13:55:16.864+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying {pattern=/IAM-SERVICE/**} to Path
+2026-04-19T13:55:16.866+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying filter {regexp=/IAM-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:55:16.869+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_IAM-SERVICE
+2026-04-19T13:55:16.871+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying {pattern=/PRODUCT-SERVICE/**} to Path
+2026-04-19T13:55:16.874+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying filter {regexp=/PRODUCT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:55:16.877+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE
+2026-04-19T13:55:16.878+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying {pattern=/APPLICANT-SERVICE/**} to Path
+2026-04-19T13:55:16.881+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying filter {regexp=/APPLICANT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:55:16.884+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE
+2026-04-19T13:55:16.885+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auth-route applying {_genkey_0=/loanAssistLite/auth/**} to Path
+2026-04-19T13:55:16.890+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auth-route
+2026-04-19T13:55:16.891+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-users-route applying {_genkey_0=/loanAssistLite/users/**} to Path
+2026-04-19T13:55:16.893+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-users-route
+2026-04-19T13:55:16.894+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auditlog-route applying {_genkey_0=/loanAssistLite/auditlog/**} to Path
+2026-04-19T13:55:16.896+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auditlog-route
+2026-04-19T13:55:16.898+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition applicant-service-route applying {_genkey_0=/loanAssistLite/applicant/**, _genkey_1=/loanAssistLite/applications/**, _genkey_2=/loanAssistLite/kyc/**} to Path
+2026-04-19T13:55:16.900+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: applicant-service-route
+2026-04-19T13:55:16.901+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route applying {_genkey_0=/products/**, _genkey_1=/pricing-versions/**} to Path
+2026-04-19T13:55:16.903+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route
+2026-04-19T13:55:16.904+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying {_genkey_0=/loanAssistLite/products/**, _genkey_1=/loanAssistLite/pricing-versions/**} to Path
+2026-04-19T13:55:16.906+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying filter {_genkey_0=1} to StripPrefix
+2026-04-19T13:55:16.908+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route-prefixed
+2026-04-19T13:55:46.924+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying {pattern=/API-GATEWAY/**} to Path
+2026-04-19T13:55:46.927+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying filter {regexp=/API-GATEWAY/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:55:46.929+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_API-GATEWAY
+2026-04-19T13:55:46.930+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying {pattern=/IAM-SERVICE/**} to Path
+2026-04-19T13:55:46.932+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying filter {regexp=/IAM-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:55:46.934+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_IAM-SERVICE
+2026-04-19T13:55:46.935+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying {pattern=/PRODUCT-SERVICE/**} to Path
+2026-04-19T13:55:46.936+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying filter {regexp=/PRODUCT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:55:46.939+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE
+2026-04-19T13:55:46.941+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying {pattern=/APPLICANT-SERVICE/**} to Path
+2026-04-19T13:55:46.943+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying filter {regexp=/APPLICANT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:55:46.945+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE
+2026-04-19T13:55:46.946+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auth-route applying {_genkey_0=/loanAssistLite/auth/**} to Path
+2026-04-19T13:55:46.948+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auth-route
+2026-04-19T13:55:46.949+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-users-route applying {_genkey_0=/loanAssistLite/users/**} to Path
+2026-04-19T13:55:46.951+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-users-route
+2026-04-19T13:55:46.952+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auditlog-route applying {_genkey_0=/loanAssistLite/auditlog/**} to Path
+2026-04-19T13:55:46.954+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auditlog-route
+2026-04-19T13:55:46.956+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition applicant-service-route applying {_genkey_0=/loanAssistLite/applicant/**, _genkey_1=/loanAssistLite/applications/**, _genkey_2=/loanAssistLite/kyc/**} to Path
+2026-04-19T13:55:46.959+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: applicant-service-route
+2026-04-19T13:55:46.960+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route applying {_genkey_0=/products/**, _genkey_1=/pricing-versions/**} to Path
+2026-04-19T13:55:46.963+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route
+2026-04-19T13:55:46.965+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying {_genkey_0=/loanAssistLite/products/**, _genkey_1=/loanAssistLite/pricing-versions/**} to Path
+2026-04-19T13:55:46.968+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying filter {_genkey_0=1} to StripPrefix
+2026-04-19T13:55:46.971+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route-prefixed
+2026-04-19T13:56:16.991+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying {pattern=/API-GATEWAY/**} to Path
+2026-04-19T13:56:16.997+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying filter {regexp=/API-GATEWAY/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:56:17.003+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_API-GATEWAY
+2026-04-19T13:56:17.007+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying {pattern=/IAM-SERVICE/**} to Path
+2026-04-19T13:56:17.011+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying filter {regexp=/IAM-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:56:17.016+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_IAM-SERVICE
+2026-04-19T13:56:17.018+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying {pattern=/PRODUCT-SERVICE/**} to Path
+2026-04-19T13:56:17.021+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying filter {regexp=/PRODUCT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:56:17.024+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE
+2026-04-19T13:56:17.026+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying {pattern=/APPLICANT-SERVICE/**} to Path
+2026-04-19T13:56:17.030+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying filter {regexp=/APPLICANT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:56:17.033+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE
+2026-04-19T13:56:17.034+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auth-route applying {_genkey_0=/loanAssistLite/auth/**} to Path
+2026-04-19T13:56:17.037+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auth-route
+2026-04-19T13:56:17.038+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-users-route applying {_genkey_0=/loanAssistLite/users/**} to Path
+2026-04-19T13:56:17.041+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-users-route
+2026-04-19T13:56:17.042+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auditlog-route applying {_genkey_0=/loanAssistLite/auditlog/**} to Path
+2026-04-19T13:56:17.045+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auditlog-route
+2026-04-19T13:56:17.046+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition applicant-service-route applying {_genkey_0=/loanAssistLite/applicant/**, _genkey_1=/loanAssistLite/applications/**, _genkey_2=/loanAssistLite/kyc/**} to Path
+2026-04-19T13:56:17.049+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: applicant-service-route
+2026-04-19T13:56:17.051+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route applying {_genkey_0=/products/**, _genkey_1=/pricing-versions/**} to Path
+2026-04-19T13:56:17.053+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route
+2026-04-19T13:56:17.055+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying {_genkey_0=/loanAssistLite/products/**, _genkey_1=/loanAssistLite/pricing-versions/**} to Path
+2026-04-19T13:56:17.058+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying filter {_genkey_0=1} to StripPrefix
+2026-04-19T13:56:17.062+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route-prefixed
+2026-04-19T13:56:47.079+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying {pattern=/API-GATEWAY/**} to Path
+2026-04-19T13:56:47.085+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying filter {regexp=/API-GATEWAY/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:56:47.091+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_API-GATEWAY
+2026-04-19T13:56:47.093+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying {pattern=/IAM-SERVICE/**} to Path
+2026-04-19T13:56:47.097+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying filter {regexp=/IAM-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:56:47.101+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_IAM-SERVICE
+2026-04-19T13:56:47.105+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying {pattern=/PRODUCT-SERVICE/**} to Path
+2026-04-19T13:56:47.109+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying filter {regexp=/PRODUCT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:56:47.111+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE
+2026-04-19T13:56:47.113+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying {pattern=/APPLICANT-SERVICE/**} to Path
+2026-04-19T13:56:47.117+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying filter {regexp=/APPLICANT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:56:47.120+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE
+2026-04-19T13:56:47.122+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auth-route applying {_genkey_0=/loanAssistLite/auth/**} to Path
+2026-04-19T13:56:47.125+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auth-route
+2026-04-19T13:56:47.126+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-users-route applying {_genkey_0=/loanAssistLite/users/**} to Path
+2026-04-19T13:56:47.129+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-users-route
+2026-04-19T13:56:47.130+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auditlog-route applying {_genkey_0=/loanAssistLite/auditlog/**} to Path
+2026-04-19T13:56:47.133+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auditlog-route
+2026-04-19T13:56:47.134+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition applicant-service-route applying {_genkey_0=/loanAssistLite/applicant/**, _genkey_1=/loanAssistLite/applications/**, _genkey_2=/loanAssistLite/kyc/**} to Path
+2026-04-19T13:56:47.140+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: applicant-service-route
+2026-04-19T13:56:47.142+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route applying {_genkey_0=/products/**, _genkey_1=/pricing-versions/**} to Path
+2026-04-19T13:56:47.145+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route
+2026-04-19T13:56:47.147+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying {_genkey_0=/loanAssistLite/products/**, _genkey_1=/loanAssistLite/pricing-versions/**} to Path
+2026-04-19T13:56:47.150+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying filter {_genkey_0=1} to StripPrefix
+2026-04-19T13:56:47.153+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route-prefixed
+2026-04-19T13:57:17.200+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying {pattern=/API-GATEWAY/**} to Path
+2026-04-19T13:57:17.206+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_API-GATEWAY applying filter {regexp=/API-GATEWAY/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:57:17.211+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_API-GATEWAY
+2026-04-19T13:57:17.215+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying {pattern=/IAM-SERVICE/**} to Path
+2026-04-19T13:57:17.218+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_IAM-SERVICE applying filter {regexp=/IAM-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:57:17.223+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_IAM-SERVICE
+2026-04-19T13:57:17.225+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying {pattern=/PRODUCT-SERVICE/**} to Path
+2026-04-19T13:57:17.230+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE applying filter {regexp=/PRODUCT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:57:17.232+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_PRODUCT-SERVICE
+2026-04-19T13:57:17.234+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying {pattern=/APPLICANT-SERVICE/**} to Path
+2026-04-19T13:57:17.237+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE applying filter {regexp=/APPLICANT-SERVICE/?(?<remaining>.*), replacement=/${remaining}} to RewritePath
+2026-04-19T13:57:17.241+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: ReactiveCompositeDiscoveryClient_APPLICANT-SERVICE
+2026-04-19T13:57:17.243+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auth-route applying {_genkey_0=/loanAssistLite/auth/**} to Path
+2026-04-19T13:57:17.246+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auth-route
+2026-04-19T13:57:17.248+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-users-route applying {_genkey_0=/loanAssistLite/users/**} to Path
+2026-04-19T13:57:17.251+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-users-route
+2026-04-19T13:57:17.252+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition iam-auditlog-route applying {_genkey_0=/loanAssistLite/auditlog/**} to Path
+2026-04-19T13:57:17.257+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: iam-auditlog-route
+2026-04-19T13:57:17.258+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition applicant-service-route applying {_genkey_0=/loanAssistLite/applicant/**, _genkey_1=/loanAssistLite/applications/**, _genkey_2=/loanAssistLite/kyc/**} to Path
+2026-04-19T13:57:17.262+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: applicant-service-route
+2026-04-19T13:57:17.264+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route applying {_genkey_0=/products/**, _genkey_1=/pricing-versions/**} to Path
+2026-04-19T13:57:17.267+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route
+2026-04-19T13:57:17.269+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying {_genkey_0=/loanAssistLite/products/**, _genkey_1=/loanAssistLite/pricing-versions/**} to Path
+2026-04-19T13:57:17.273+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service-route-prefixed applying filter {_genkey_0=1} to StripPrefix
+2026-04-19T13:57:17.276+05:30 DEBUG 35536 --- [API-GATEWAY] [reshExecutor-%d] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service-route-prefixed

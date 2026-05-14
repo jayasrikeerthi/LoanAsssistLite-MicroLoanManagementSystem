@@ -1,0 +1,36 @@
+server:
+  port: 1236
+
+spring:
+  application:
+    name: APPLICATION-SERVICE
+  datasource:
+    url: jdbc:mysql://localhost:3306/Application
+    username: root
+    password: root
+  jpa:
+    show-sql: true #Logs SQL queries in the console.
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true #Uses IP address instead of hostname when registering.
+
+audit: 
+  service:
+    url: http://localhost:9090/loanAssistLite/AuditLog/new # Pointing to Gateway
+  default-user-id: 1
+
+notification: #Configures the NotificationPublisher to send notifications to the Gateway at port 9090.
+  service:
+    url: http://localhost:9090/loanAssistLite/notifications/add # Pointing to Gateway
+  default-user-id: 1

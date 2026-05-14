@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:notificationtaskdb;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+services:
+  identity:
+    base-url: http://localhost:8484
+
+jwt:
+  secret: my-super-secret-jwt-key-for-dev-please-change-in-prod-2026
+
+eureka:
+  client:
+    enabled: false

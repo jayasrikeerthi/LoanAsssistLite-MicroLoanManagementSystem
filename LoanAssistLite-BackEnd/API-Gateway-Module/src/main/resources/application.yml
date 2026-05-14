@@ -1,0 +1,101 @@
+server:
+  port: 9090   # Gateway service will run on port 9090
+ 
+spring:
+  application:
+    name: API-GATEWAY   # Service name registered with Eureka
+ 
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true              # Enable service discovery via Eureka
+              lower-case-service-id: false # Keep service IDs case-sensitive
+ 
+          multipart:
+            max-file-size: 10MB          # Max file upload size
+            max-request-size: 10MB       # Max request size for uploads
+ 
+          routes:                        # Define routing rules
+ 
+            # ✅ Identity & Access Management (IAM)
+            - id: iam-auth-route
+              uri: lb://IAM-SERVICE      # Route to IAM-SERVICE via load balancer
+              predicates:
+                - Path=/loanAssistLite/auth/** # Match all auth endpoints
+ 
+            - id: iam-users-route
+              uri: lb://IAM-SERVICE
+              predicates:
+                - Path=/loanAssistLite/users/** # Match all user management endpoints
+ 
+            - id: iam-auditlog-route
+              uri: lb://IAM-SERVICE
+              predicates:
+                - Path=/loanAssistLite/auditlog/**,/loanAssistLite/AuditLog/** # Match audit log endpoints
+ 
+            # ✅ Applicant Intake & KYC Service
+            - id: applicant-service-route
+              uri: lb://APPLICATION-SERVICE
+              predicates:
+                - Path=/loanAssistLite/Applicant/**,/loanAssistLite/applications/**,/loanAssistLite/kyc/**,/kyc/**
+ 
+            # ✅ Product & Pricing Service
+            - id: product-service-route
+              uri: lb://PRODUCT-SERVICE
+              predicates:
+                - Path=/loanAssistLite/products/**,/loanAssistLite/pricing-versions/**,/loanAssistLite/pricing-Versions/**
+ 
+            # ✅ Loan / Disbursement Service
+            - id: loan-service-route
+              uri: lb://DISBURSEMENT-SERVICE
+              predicates:
+                - Path=/loanAssistLite/loans/**,/loanAssistLite/schedules/**,/loanAssistLite/disbursements/**
+ 
+            # ✅ Repayment & Collection Service
+            - id: repayment-service-route
+              uri: lb://REPAYMENTTRACKINGAND-SERVICE
+              predicates:
+                - Path=/loanAssistLite/api/payments/**,/loanAssistLite/api/delinquency-records/**,/loanAssistLite/api/collection-actions/**
+ 
+            # ✅ Document Service
+            - id: document-service-route
+              uri: lb://DOCUMENT-SERVICE
+              predicates:
+                - Path=/loanAssistLite/document/**
+ 
+            # ✅ Decision / Underwriting Service
+            - id: decision-service-route
+              uri: lb://DECISION-SERVICE
+              predicates:
+                - Path=/loanAssistLite/decisions/**,/loanAssistLite/exceptions/**,/loanAssistLite/underwriting-checklists/**
+ 
+            # ✅ Notification Task Service
+            - id: notification-task-route
+              uri: lb://NOTIFICATIONTASK-SERVICE
+              predicates:
+                - Path=/loanAssistLite/notifications/**,/loanAssistLite/task/**
+ 
+            # ✅ KPI SERVICE (NEW)
+            - id: kpi-service-route
+              uri: lb://KPI-SERVICE
+              predicates:
+                - Path=/loanAssistLite/kpi/**,/loanAssistLite/kpis/**
+ 
+eureka:
+  client:
+    register-with-eureka: true           # Register this gateway with Eureka
+    fetch-registry: true                 # Fetch registry of other services
+    service-url:
+      defaultZone: http://localhost:8761/eureka/ # Eureka server URL
+  instance:
+    prefer-ip-address: true              # Register using IP address instead of hostname
+ 
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG # Enable debug logging for gateway
+    reactor.netty: DEBUG                    # Enable debug logging for Netty (network layer)
+ 
+ 

@@ -1,0 +1,29 @@
+server:
+  port: 1111
+ 
+spring:
+  application:
+    name: PRODUCT-SERVICE
+ 
+  datasource:
+    url: jdbc:mysql://localhost:3306/productDB
+    username: root
+    password: root
+ 
+  jpa:
+    show-sql: true
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+ 
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true
+ 
+audit:
+  service:
+    url: http://localhost:8484/loanAssistLite/AuditLog/new
+  default-user-id: 1

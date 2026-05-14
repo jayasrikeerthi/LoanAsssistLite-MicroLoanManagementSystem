@@ -1,0 +1,45 @@
+server:
+  port: 3232
+
+spring:
+  application:
+    name: DOCUMENT-SERVICE
+
+  # Database Configuration
+  datasource:
+    url: jdbc:mysql://localhost:3306/documentDB
+    username: root
+    password: root
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.MySQLDialect
+
+  # File Upload Configuration (Crucial for Postman uploads)
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    # Fixes the "UnknownHostException" by using IP instead of computer name
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+
+audit:
+  service:
+    # Updated to point to API Gateway for consistent security/routing
+    url: http://localhost:9090/loanAssistLite/AuditLog/new
+  default-user-id: 1
+
+logging:
+  level:
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG

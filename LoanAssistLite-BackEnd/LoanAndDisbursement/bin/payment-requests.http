@@ -1,0 +1,335 @@
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### Health check
+GET {{baseUrl}}/actuator/health
+Accept: application/json
+
+### Get all payments
+GET {{baseUrl}}/payments
+Accept: application/json
+
+### Get payment by id
+GET {{baseUrl}}/payments/1
+Accept: application/json
+
+### Create payment - card
+POST {{baseUrl}}/payments
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "amount": 1200.50,
+  "currency": "USD",
+  "paymentMethod": "CARD",
+  "status": "PENDING",
+  "reference": "INV-2026-001",
+  "description": "Subscription payment"
+}
+
+### Create payment - UPI
+POST {{baseUrl}}/payments
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "amount": 499.99,
+  "currency": "INR",
+  "paymentMethod": "UPI",
+  "status": "PENDING",
+  "reference": "INV-2026-002",
+  "description": "Order checkout"
+}
+
+### Update payment
+PUT {{baseUrl}}/payments/1
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "amount": 1250.75,
+  "currency": "USD",
+  "paymentMethod": "CARD",
+  "status": "COMPLETED",
+  "reference": "INV-2026-001",
+  "description": "Subscription payment updated"
+}
+
+### Patch payment status
+PATCH {{baseUrl}}/payments/1/status
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "status": "FAILED"
+}
+
+### Filter by status
+GET {{baseUrl}}/payments?status=COMPLETED
+Accept: application/json
+
+### Filter by method
+GET {{baseUrl}}/payments?paymentMethod=CARD
+Accept: application/json
+
+### Search by reference
+GET {{baseUrl}}/payments/search?reference=INV-2026-001
+Accept: application/json
+
+### Delete payment
+DELETE {{baseUrl}}/payments/1
+Accept: application/json
+
+### TC01 - Create payment (NET_BANKING)
+POST {{baseUrl}}/payments
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "amount": 899.00,
+  "currency": "USD",
+  "paymentMethod": "NET_BANKING",
+  "status": "PENDING",
+  "reference": "INV-2026-003",
+  "description": "Net banking payment"
+}
+
+### TC02 - Create payment (WALLET)
+POST {{baseUrl}}/payments
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "amount": 150.25,
+  "currency": "EUR",
+  "paymentMethod": "WALLET",
+  "status": "PENDING",
+  "reference": "INV-2026-004",
+  "description": "Wallet top-up"
+}
+
+### TC03 - Get payment by id (2)
+GET {{baseUrl}}/payments/2
+Accept: application/json
+
+### TC04 - Get payment by id (9999 - not found)
+GET {{baseUrl}}/payments/9999
+Accept: application/json
+
+### TC05 - Create payment with zero amount (validation)
+POST {{baseUrl}}/payments
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "amount": 0,
+  "currency": "USD",
+  "paymentMethod": "CARD",
+  "status": "PENDING",
+  "reference": "INV-2026-005",
+  "description": "Invalid zero amount"
+}
+
+### TC06 - Create payment with negative amount (validation)
+POST {{baseUrl}}/payments
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "amount": -50,
+  "currency": "USD",
+  "paymentMethod": "CARD",
+  "status": "PENDING",
+  "reference": "INV-2026-006",
+  "description": "Invalid negative amount"
+}
+
+### TC07 - Create payment with missing reference
+POST {{baseUrl}}/payments
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "amount": 100,
+  "currency": "USD",
+  "paymentMethod": "CARD",
+  "status": "PENDING",
+  "description": "Missing reference field"
+}
+
+### TC08 - Create payment with unsupported currency
+POST {{baseUrl}}/payments
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "amount": 200,
+  "currency": "XYZ",
+  "paymentMethod": "CARD",
+  "status": "PENDING",
+  "reference": "INV-2026-007",
+  "description": "Unsupported currency"
+}
+
+### TC09 - Create payment with invalid payment method
+POST {{baseUrl}}/payments
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "amount": 300,
+  "currency": "USD",
+  "paymentMethod": "CRYPTO",
+  "status": "PENDING",
+  "reference": "INV-2026-008",
+  "description": "Unsupported payment method"
+}
+
+### TC10 - Update payment 2 to COMPLETED
+PUT {{baseUrl}}/payments/2
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "amount": 899.00,
+  "currency": "USD",
+  "paymentMethod": "NET_BANKING",
+  "status": "COMPLETED",
+  "reference": "INV-2026-003",
+  "description": "Marked completed"
+}
+
+### TC11 - Update payment not found
+PUT {{baseUrl}}/payments/9999
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "amount": 100,
+  "currency": "USD",
+  "paymentMethod": "CARD",
+  "status": "COMPLETED",
+  "reference": "INV-404",
+  "description": "Not found update"
+}
+
+### TC12 - Patch status to COMPLETED
+PATCH {{baseUrl}}/payments/1/status
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "status": "COMPLETED"
+}
+
+### TC13 - Patch status to REFUNDED
+PATCH {{baseUrl}}/payments/1/status
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "status": "REFUNDED"
+}
+
+### TC14 - Patch status invalid value
+PATCH {{baseUrl}}/payments/1/status
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "status": "UNKNOWN"
+}
+
+### TC15 - Filter status PENDING
+GET {{baseUrl}}/payments?status=PENDING
+Accept: application/json
+
+### TC16 - Filter status FAILED
+GET {{baseUrl}}/payments?status=FAILED
+Accept: application/json
+
+### TC17 - Filter payment method UPI
+GET {{baseUrl}}/payments?paymentMethod=UPI
+Accept: application/json
+
+### TC18 - Filter payment method WALLET
+GET {{baseUrl}}/payments?paymentMethod=WALLET
+Accept: application/json
+
+### TC19 - Search reference INV-2026-002
+GET {{baseUrl}}/payments/search?reference=INV-2026-002
+Accept: application/json
+
+### TC20 - Search reference not found
+GET {{baseUrl}}/payments/search?reference=INV-0000
+Accept: application/json
+
+### TC21 - Pagination page 0 size 5
+GET {{baseUrl}}/payments?page=0&size=5
+Accept: application/json
+
+### TC22 - Pagination page 1 size 5
+GET {{baseUrl}}/payments?page=1&size=5
+Accept: application/json
+
+### TC23 - Sort by amount ascending
+GET {{baseUrl}}/payments?sort=amount,asc
+Accept: application/json
+
+### TC24 - Sort by createdAt descending
+GET {{baseUrl}}/payments?sort=createdAt,desc
+Accept: application/json
+
+### TC25 - Delete payment 2
+DELETE {{baseUrl}}/payments/2
+Accept: application/json
+
+### TC26 - Delete payment 2 again (idempotency/not found)
+DELETE {{baseUrl}}/payments/2
+Accept: application/json
+
+### TC27 - Bulk create payment A
+POST {{baseUrl}}/payments
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "amount": 10,
+  "currency": "USD",
+  "paymentMethod": "CARD",
+  "status": "PENDING",
+  "reference": "BULK-001",
+  "description": "Bulk create A"
+}
+
+### TC28 - Bulk create payment B
+POST {{baseUrl}}/payments
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "amount": 20,
+  "currency": "USD",
+  "paymentMethod": "UPI",
+  "status": "PENDING",
+  "reference": "BULK-002",
+  "description": "Bulk create B"
+}
+
+### TC29 - Bulk create payment C
+POST {{baseUrl}}/payments
+Content-Type: {{contentType}}
+Accept: application/json
+
+{
+  "amount": 30,
+  "currency": "USD",
+  "paymentMethod": "WALLET",
+  "status": "PENDING",
+  "reference": "BULK-003",
+  "description": "Bulk create C"
+}
+
+### TC30 - Final list payments
+GET {{baseUrl}}/payments
+Accept: application/json

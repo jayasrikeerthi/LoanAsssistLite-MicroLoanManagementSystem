@@ -1,0 +1,46 @@
+server:
+  port: 9021
+
+spring:
+  application:
+    name: KPI-SERVICE
+  cloud:
+    discovery:
+      enabled: true
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/kpidb
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    show-sql: true
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+
+eureka:
+  client:
+    enabled: true
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+# Downstream service URLs used by KpiCalculationService
+services:
+  disbursement:
+    base-url: http://localhost:2002
+  collections:
+    base-url: http://localhost:4689
+  applicant:
+    base-url: http://localhost:1236
+  documents:
+    base-url: http://localhost:3232
+  identity:
+    base-url: http://localhost:8484
+  notifications:
+    base-url: http://localhost:1001
